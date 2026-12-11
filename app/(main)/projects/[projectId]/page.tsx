@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import getVideo from "@/actions/getVideo";
 import PageIntro from "@/components/PageIntro";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectTabs, {
@@ -51,14 +50,10 @@ export default async function ProjectDetailPage({
     requestedTab === "videos" || requestedTab === "documents"
       ? requestedTab
       : "overview";
-  const video = project.videos[0];
-  const videoUrl =
-    activeTab === "videos" && video ? await getVideo(video.slug) : undefined;
-
   const otherProjects = projects.filter((item) => item.id !== project.id);
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 pb-20 pt-10 font-funnel-display sm:px-8 md:px-14 md:pt-14">
+    <main className="mx-auto w-full max-w-360 px-5 pb-20 pt-10 font-funnel-display sm:px-8 md:px-14 md:pt-14">
       <Link
         href="/projects"
         className="glossy-button mb-8 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-primary-foreground"
@@ -90,7 +85,6 @@ export default async function ProjectDetailPage({
       <ProjectTabs
         project={project}
         activeTab={activeTab}
-        videoUrl={videoUrl}
       />
 
       <section className="mt-16 border-t border-primary/10 pt-10 sm:mt-20 sm:pt-12">

@@ -6,8 +6,8 @@ export type ProjectMediaImage = {
 };
 
 export type ProjectVideo = {
-  slug: string;
   title: string;
+  youtubeUrl: string;
   description: string;
   aspectRatio: "16/9" | "9/16";
 };
@@ -77,8 +77,8 @@ export const projects: Project[] = [
     ],
     videos: [
       {
-        slug: "wardpass-intro",
         title: "WardPass Introduction",
+        youtubeUrl: "https://youtu.be/erNrbpM-32A",
         description:
           "A walkthrough introducing WardPass, what it does, and the product idea behind it.",
         aspectRatio: "16/9",
@@ -191,6 +191,12 @@ export const projects: Project[] = [
         title: "Assistant workflow",
         alt: "A second ZAI action example",
         caption: "Another look at the bot’s messaging workflow.",
+      },
+      {
+        src: "/works/zai-action3.png",
+        title: "Curated messages",
+        alt: "A third ZAI action example",
+        caption: "Take a look at the curated responses from the bot.",
       },
       {
         src: "/works/zai-code1.png",

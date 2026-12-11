@@ -18,7 +18,7 @@ const pageLinks: PageLink[] = [
 
 const socials: PageLink[] = [
   { href: "https://github.com/zamarwint", label: "GitHub" },
-  { href: "https://www.youtube.com/@zacodez", label: "YouTube" },
+  { href: "https://www.youtube.com/@wintlab", label: "YouTube" },
   { href: "https://www.linkedin.com/in/zamarwint", label: "LinkedIn" },
 ];
 

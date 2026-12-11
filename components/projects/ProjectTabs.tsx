@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, FileText, Play } from "lucide-react";
-import VideoJsPlayer from "@/components/videojs-player";
 import type { Project } from "@/lib/projects";
 
 export type ProjectTab = "overview" | "videos" | "documents";
@@ -15,13 +14,12 @@ const tabs: { id: ProjectTab; label: string }[] = [
 export default function ProjectTabs({
   project,
   activeTab,
-  videoUrl,
 }: {
   project: Project;
   activeTab: ProjectTab;
-  videoUrl?: string;
 }) {
   const selectedVideo = project.videos[0];
+  const videoEmbedUrl = getYouTubeEmbedUrl(selectedVideo?.youtubeUrl);
 
   return (
     <section className="mt-10">
@@ -146,26 +144,38 @@ export default function ProjectTabs({
 
         {activeTab === "videos" &&
           (selectedVideo ? (
-            <article className="grid gap-6 rounded-2xl border border-primary/10 bg-card p-4 sm:p-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
-              <div className="overflow-hidden rounded-xl bg-black">
-                {videoUrl ? (
-                  <VideoJsPlayer
-                    src={videoUrl}
-                    aspectRatio={selectedVideo.aspectRatio === "9/16" ? "0.5625" : "1.7778"}
-                    width="100%"
-                  />
+            <article className="grid min-w-0 gap-5 rounded-2xl border border-primary/10 bg-card p-3 sm:gap-6 sm:p-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
+              <div className="min-w-0 overflow-hidden rounded-xl bg-black">
+                {videoEmbedUrl ? (
+                  <div
+                    className={`mx-auto w-full ${selectedVideo.aspectRatio === "9/16" ? "max-w-xs sm:max-w-sm" : ""}`}
+                  >
+                    <div
+                      className={`relative w-full ${selectedVideo.aspectRatio === "9/16" ? "aspect-9/16" : "aspect-video"}`}
+                    >
+                      <iframe
+                        src={videoEmbedUrl}
+                        title={selectedVideo.title}
+                        className="absolute inset-0 size-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </div>
+                  </div>
                 ) : (
-                  <div className="grid aspect-video place-items-center p-6 text-center text-sm text-white/75">
-                    This video is temporarily unavailable. Please try again
-                    later.
+                  <div
+                    className={`grid ${selectedVideo.aspectRatio === "9/16" ? "aspect-9/16" : "aspect-video"} place-items-center p-6 text-center text-sm text-white/75`}
+                  >
+                    Add a YouTube link to this project video to show it here.
                   </div>
                 )}
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary">
                   <Play className="size-3" /> Project video
                 </p>
-                <h2 className="font-editorial-new text-3xl tracking-tight">
+                <h2 className="break-words font-editorial-new text-2xl tracking-tight sm:text-3xl">
                   {selectedVideo.title}
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -215,6 +225,35 @@ export default function ProjectTabs({
       </div>
     </section>
   );
+}
+
+function getYouTubeEmbedUrl(url?: string) {
+  if (!url) return undefined;
+
+  try {
+    const parsedUrl = new URL(url);
+    const host = parsedUrl.hostname.replace(/^www\./, "");
+    let videoId: string | undefined;
+
+    if (host === "youtu.be") {
+      videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
+    } else if (
+      ["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+    ) {
+      const parts = parsedUrl.pathname.split("/").filter(Boolean);
+      if (parsedUrl.pathname === "/watch") {
+        videoId = parsedUrl.searchParams.get("v") ?? undefined;
+      } else if (["embed", "shorts", "live"].includes(parts[0])) {
+        videoId = parts[1];
+      }
+    }
+
+    return videoId && /^[\w-]{11}$/.test(videoId)
+      ? `https://www.youtube-nocookie.com/embed/${videoId}`
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function EmptyMedia({ kind }: { kind: "videos" | "documents" }) {
