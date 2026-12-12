@@ -217,14 +217,14 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "utilities-extension",
-    title: "Utilities Extension",
-    category: "Chrome Extension · In progress",
+    id: "coming-soon",
+    title: "More Projects coming soon!",
+    category: "More projects · In progress",
     status: "In progress",
     summary:
-      "A chrome extension that provides various utility functions to users such as creating timers and text to speech.",
+      "More projects are on the way!",
     overview: [
-      "This in-progress chrome extension is designed to assist users with their day-to-day tasks and activities by providing services such as timers and text to speech.",
+      "I will continue to improve my engineering skills by building more projects. Stay tuned for the latest updates.",
     ],
     skills: [],
     tools: [],

@@ -17,7 +17,7 @@ export default function Work() {
   return (
     <section
       id="work"
-      className="mx-auto max-w-[1440px] scroll-mt-10 px-5 py-24 sm:px-8 md:px-14 md:py-32"
+      className="mx-auto max-w-360 scroll-mt-10 px-5 py-24 sm:px-8 md:px-14 md:py-32"
     >
       <motion.div
         {...rise}
@@ -68,7 +68,7 @@ export default function Work() {
                 </span>
               </div>
               <div
-                className={`flex flex-col justify-between p-6 sm:p-8 ${index === 0 ? "md:p-10" : "min-h-[220px]"}`}
+                className={`flex flex-col justify-between p-6 sm:p-8 ${index === 0 ? "md:p-10" : "min-h-55"}`}
               >
                 <div>
                   <div className="mb-5 flex items-center justify-between">
@@ -98,7 +98,7 @@ export default function Work() {
 
       <div className="mt-7 flex flex-col gap-4 border-t border-primary/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-2xl text-xs leading-5 text-muted-foreground">
-          Also in progress: a utilities extension to help individuals with daily tasks.
+          &quot;Talent hits a target no one else can hit. Genius hits a target no one else can see.&quot; — Arthur Schopenhauer
         </p>
         <Link
           href="/projects"
